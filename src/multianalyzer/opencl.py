@@ -188,11 +188,8 @@ class OclMultiAnalyzer:
         assert mon.shape[0] == arm.shape[0], "monitor array shape matches the one from arm array "
 
         arm = numpy.deg2rad(arm)
-        try:
-            max_frames = min(self.ctx.devices[0].max_mem_alloc_size // (numpy.dtype(numpy.int32).itemsize * self.NUM_CRYSTAL * num_row * num_col),
-                             nframes)
-        except:
-            max_frames = None
+        max_frames = min(self.ctx.devices[0].max_mem_alloc_size // (numpy.dtype(numpy.int32).itemsize * int(self.NUM_CRYSTAL) * num_row * num_col),
+                         nframes)
         logger.info(f"Allocate `out_norm` on device for {4*self.NUM_CRYSTAL*nbin/1e6:.3f}MB")
         self.buffers["out_norm"] = cla.zeros(self.queue, (self.NUM_CRYSTAL, nbin), dtype=numpy.int32)
         logger.info(f"Allocate `out_signal` on device for {4*self.NUM_CRYSTAL*nbin*num_col/1e6:.3f}MB")
